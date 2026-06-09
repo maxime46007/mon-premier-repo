@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      color: #f0f0f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 3.5rem 2.5rem;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2a2a2a;
+      margin-bottom: 1.75rem;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f0f0f0;
+    }
+
+    .role {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.5rem;
+    }
+
+    .divider {
+      width: 32px;
+      height: 1px;
+      background-color: #2a2a2a;
+      margin: 2rem auto;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #a0a0a0;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      color: #a0a0a0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background-color: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: #4f9cff;
+      border-color: #4f9cff;
+      background-color: #252525;
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* --- Démos JavaScript --- */
+
+    .demos {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .demo-block {
+      background-color: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .demo-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .demo-btn {
+      background-color: #1e1e1e;
+      color: #a0a0a0;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .demo-btn:hover {
+      color: #4f9cff;
+      border-color: #4f9cff;
+    }
+
+    .demo-output {
+      margin-top: 0.85rem;
+      font-size: 1rem;
+      color: #f0f0f0;
+      min-height: 1.5rem;
+    }
+
+    .demo-counter {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .counter-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #4f9cff;
+      min-width: 2rem;
+      text-align: center;
+    }
+
+    .demo-input {
+      width: 100%;
+      background-color: #1e1e1e;
+      color: #f0f0f0;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .demo-input:focus {
+      border-color: #4f9cff;
+    }
+
+    .demo-input::placeholder {
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <img
+      class="avatar"
+      src="https://ui-avatars.com/api/?name=Maxime&background=1e1e1e&color=f0f0f0&size=200"
+      alt="Photo de profil de Maxime"
+    >
+
+    <div class="name">Maxime</div>
+    <div class="role">Développeur Web</div>
+
+    <div class="divider"></div>
+
+    <p class="bio">
+      Passionné de code et d'interfaces propres.
+      J'aime construire des projets du côté sombre —
+      celui du thème, bien sûr.
+    </p>
+
+    <div class="socials">
+
+      <a class="social-link" href="https://github.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.39-1.34-1.76-1.34-1.76-1.1-.74.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.82 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63.3 12 .3z"/>
+        </svg>
+        GitHub
+      </a>
+
+      <a class="social-link" href="https://twitter.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        Twitter
+      </a>
+
+      <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- Section des 3 exemples JavaScript interactifs -->
+  <section class="demos">
+
+    <!-- EXEMPLE 1 : Afficher l'heure -->
+    <div class="demo-block">
+      <div class="demo-label">1 — Heure actuelle</div>
+      <button class="demo-btn" onclick="afficherHeure()">Quelle heure est-il ?</button>
+      <div class="demo-output" id="output-heure"></div>
+    </div>
+
+    <!-- EXEMPLE 2 : Compteur -->
+    <div class="demo-block">
+      <div class="demo-label">2 — Compteur</div>
+      <div class="demo-counter">
+        <button class="demo-btn" onclick="incrementer()">+ Ajouter</button>
+        <!-- Affiche la valeur du compteur, mise à jour à chaque clic -->
+        <span class="counter-value" id="output-compteur">0</span>
+      </div>
+    </div>
+
+    <!-- EXEMPLE 3 : Salutation en temps réel -->
+    <div class="demo-block">
+      <div class="demo-label">3 — Salutation</div>
+      <input
+        class="demo-input"
+        type="text"
+        placeholder="Écris ton prénom…"
+        oninput="saluer(this.value)"
+      >
+      <div class="demo-output" id="output-salutation"></div>
+    </div>
+
+  </section>
+
+  <script>
+    // --- Exemple 1 : Heure ---
+    // new Date() crée un objet représentant l'instant présent.
+    // toLocaleTimeString() le formate en heure lisible selon la langue.
+    // On injecte le résultat dans le HTML via textContent.
+    function afficherHeure() {
+      const maintenant = new Date();
+      console.log('afficherHeure() appelée — heure :', maintenant.toLocaleTimeString('fr-FR'));
+      document.getElementById('output-heure').textContent =
+        maintenant.toLocaleTimeString('fr-FR');
+    }
+
+    // --- Exemple 2 : Compteur ---
+    // La variable "compte" vit en dehors de la fonction :
+    // elle garde sa valeur entre chaque appel (on dit qu'elle persiste).
+    let compte = 0;
+
+    function incrementer() {
+      compte = compte + 1;
+      console.log('incrementer() appelée — nouvelle valeur :', compte);
+      document.getElementById('output-compteur').textContent = compte;
+    }
+
+    // --- Exemple 3 : Salutation en temps réel ---
+    // La fonction reçoit la valeur du champ texte à chaque frappe (via oninput).
+    // Si le champ est vide, on efface le message ; sinon on construit la phrase.
+    function saluer(prenom) {
+      console.log('saluer() appelée — prénom reçu :', prenom);
+      const zone = document.getElementById('output-salutation');
+      if (prenom.trim() === '') {
+        console.log('saluer() — champ vide, rien à afficher');
+        zone.textContent = '';
+      } else {
+        console.log('saluer() — message affiché :', 'Bonjour ' + prenom + ' !');
+        zone.textContent = 'Bonjour ' + prenom + ' !';
+      }
+    }
+  </script>
+
+</body>
+</html>
