@@ -14,9 +14,38 @@
       box-sizing: border-box;
     }
 
+    /* --- Variables de thème --- */
     body {
-      background-color: #0d0d0d;
-      color: #f0f0f0;
+      --bg:          #0d0d0d;
+      --card-bg:     #161616;
+      --btn-bg:      #1e1e1e;
+      --btn-hover-bg:#252525;
+      --border:      #2a2a2a;
+      --text:        #f0f0f0;
+      --text-muted:  #a0a0a0;
+      --text-dim:    #888;
+      --label-color: #555;
+      --placeholder: #444;
+      --accent:      #4f9cff;
+    }
+
+    body.light {
+      --bg:          #f0f0f0;
+      --card-bg:     #ffffff;
+      --btn-bg:      #e8e8e8;
+      --btn-hover-bg:#dde8ff;
+      --border:      #d4d4d4;
+      --text:        #1a1a1a;
+      --text-muted:  #555;
+      --text-dim:    #777;
+      --label-color: #999;
+      --placeholder: #bbb;
+      --accent:      #2563eb;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Segoe UI', system-ui, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -25,16 +54,49 @@
       justify-content: center;
       padding: 3rem 2rem;
       gap: 2rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* --- Salutation automatique --- */
+    .greeting {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* --- Bouton toggle thème --- */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--btn-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      z-index: 100;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .card {
-      background-color: #161616;
-      border: 1px solid #2a2a2a;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 3.5rem 2.5rem;
       max-width: 380px;
       width: 100%;
       text-align: center;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
     .avatar {
@@ -42,7 +104,7 @@
       height: 100px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #2a2a2a;
+      border: 2px solid var(--border);
       margin-bottom: 1.75rem;
     }
 
@@ -51,13 +113,13 @@
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #f0f0f0;
+      color: var(--text);
     }
 
     .role {
       font-size: 0.85rem;
       font-weight: 500;
-      color: #888;
+      color: var(--text-dim);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-top: 0.5rem;
@@ -66,14 +128,14 @@
     .divider {
       width: 32px;
       height: 1px;
-      background-color: #2a2a2a;
+      background-color: var(--border);
       margin: 2rem auto;
     }
 
     .bio {
       font-size: 0.95rem;
       line-height: 1.65;
-      color: #a0a0a0;
+      color: var(--text-muted);
     }
 
     .socials {
@@ -88,20 +150,20 @@
       align-items: center;
       gap: 0.4rem;
       text-decoration: none;
-      color: #a0a0a0;
+      color: var(--text-muted);
       font-size: 0.85rem;
       font-weight: 500;
-      background-color: #1e1e1e;
-      border: 1px solid #2a2a2a;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.45rem 0.9rem;
       transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .social-link:hover {
-      color: #4f9cff;
-      border-color: #4f9cff;
-      background-color: #252525;
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--btn-hover-bg);
     }
 
     .social-link svg {
@@ -122,10 +184,11 @@
     }
 
     .demo-block {
-      background-color: #161616;
-      border: 1px solid #2a2a2a;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.5rem;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
     .demo-label {
@@ -133,32 +196,37 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #555;
+      color: var(--label-color);
       margin-bottom: 1rem;
     }
 
     .demo-btn {
-      background-color: #1e1e1e;
-      color: #a0a0a0;
-      border: 1px solid #2a2a2a;
+      background-color: var(--btn-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.5rem 1.1rem;
       font-size: 0.85rem;
       font-family: inherit;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .demo-btn:hover {
-      color: #4f9cff;
-      border-color: #4f9cff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .demo-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .demo-output {
       margin-top: 0.85rem;
       font-size: 1rem;
-      color: #f0f0f0;
+      color: var(--text);
       min-height: 1.5rem;
     }
 
@@ -171,16 +239,16 @@
     .counter-value {
       font-size: 1.75rem;
       font-weight: 700;
-      color: #4f9cff;
+      color: var(--accent);
       min-width: 2rem;
       text-align: center;
     }
 
     .demo-input {
       width: 100%;
-      background-color: #1e1e1e;
-      color: #f0f0f0;
-      border: 1px solid #2a2a2a;
+      background-color: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.5rem 0.85rem;
       font-size: 0.9rem;
@@ -190,15 +258,34 @@
     }
 
     .demo-input:focus {
-      border-color: #4f9cff;
+      border-color: var(--accent);
     }
 
     .demo-input::placeholder {
-      color: #444;
+      color: var(--placeholder);
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.85rem;
+    }
+
+    .quote-author {
+      font-size: 0.8rem;
+      color: var(--label-color);
+      margin-top: 0.5rem;
+      text-align: right;
     }
   </style>
 </head>
 <body>
+
+  <button class="theme-toggle" id="btn-theme" onclick="toggleTheme()">☀️ Mode clair</button>
+
+  <p class="greeting" id="salutation-auto"></p>
 
   <div class="card">
 
@@ -278,9 +365,36 @@
       <div class="demo-output" id="output-salutation"></div>
     </div>
 
+    <!-- EXEMPLE 4 : Citation aléatoire (async/await) -->
+    <div class="demo-block">
+      <div class="demo-label">4 — Citation aléatoire (async/await)</div>
+      <button class="demo-btn" id="btn-citation" onclick="getCitation()">✦ Fun fact</button>
+      <p class="quote-text" id="output-citation"></p>
+      <p class="quote-author" id="output-auteur"></p>
+    </div>
+
   </section>
 
   <script>
+    // --- Thème sombre / clair ---
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      const btn = document.getElementById('btn-theme');
+      const isLight = document.body.classList.contains('light');
+      btn.textContent = isLight ? '🌙 Mode sombre' : '☀️ Mode clair';
+    }
+
+    // --- Salutation automatique ---
+    function afficherSalutationAuto() {
+      const heure = new Date().getHours();
+      let salut;
+      if (heure < 12)       salut = 'Bonjour';
+      else if (heure < 18)  salut = 'Bon après-midi';
+      else                  salut = 'Bonsoir';
+      document.getElementById('salutation-auto').textContent = salut + ' 👋';
+    }
+    afficherSalutationAuto();
+
     // --- Exemple 1 : Heure ---
     // new Date() crée un objet représentant l'instant présent.
     // toLocaleTimeString() le formate en heure lisible selon la langue.
@@ -315,6 +429,36 @@
       } else {
         console.log('saluer() — message affiché :', 'Bonjour ' + prenom + ' !');
         zone.textContent = 'Bonjour ' + prenom + ' !';
+      }
+    }
+
+    // --- Exemple 4 : Citation aléatoire (async/await) ---
+    // async : cette fonction va "attendre" une réponse réseau sans bloquer la page.
+    // await fetch(...) : on commande la citation et on attend qu'elle arrive.
+    // await res.json() : on attend que la réponse soit décodée en objet JS.
+    // try/catch : si l'API est indisponible, on affiche un message d'erreur propre.
+    async function getCitation() {
+      const btn = document.getElementById('btn-citation');
+      const texte = document.getElementById('output-citation');
+      const auteur = document.getElementById('output-auteur');
+
+      btn.disabled = true;
+      texte.textContent = 'Chargement…';
+      auteur.textContent = '';
+
+      try {
+        const res = await fetch('https://uselessfacts.jsph.pl/api/v2/facts/random?language=en');
+        if (!res.ok) throw new Error('Réponse réseau invalide');
+        const data = await res.json();
+
+        texte.textContent = data.text;
+        auteur.textContent = data.source ? `— ${data.source}` : '';
+        console.log('getCitation() — fait reçu :', data.text);
+      } catch (err) {
+        texte.textContent = 'Impossible de récupérer une citation.';
+        console.error('getCitation() — erreur :', err);
+      } finally {
+        btn.disabled = false;
       }
     }
   </script>
