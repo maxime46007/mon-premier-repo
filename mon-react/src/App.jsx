@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import MeteoCard from "./MeteoCard";
+import JokeCard from "./JokeCard";
 
 const CITIES = ["Paris", "Lyon", "Marseille", "Bordeaux", "Lille"];
 
@@ -19,7 +21,7 @@ function fakeFetchWeather(city) {
 }
 
 export default function App() {
-  const [selectedCity, setSelectedCity] = useState("Paris");
+  const [selectedCity, setSelectedCity] = useState("Robion");
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
@@ -113,6 +115,14 @@ export default function App() {
               </div>
             </div>
           )}
+        </div>
+
+        <div style={{ marginBottom: "24px" }}>
+          <MeteoCard />
+        </div>
+
+        <div style={{ marginBottom: "24px" }}>
+          <JokeCard />
         </div>
 
         {history.length > 0 && (
